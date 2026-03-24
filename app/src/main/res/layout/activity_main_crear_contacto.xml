@@ -128,13 +128,15 @@
                 android:textSize="20sp" />
 
             <Button
+                style="@style/Widget.AppCompat.Button.Colored"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/round_button"
+                android:onClick="volver"
                 android:text="Volver"
                 android:textAllCaps="false"
-                android:onClick="volver"
-                android:layout_marginTop="8dp"
-                style="@style/Widget.AppCompat.Button.Borderless"/>
+                android:textSize="20sp" />
 
         </LinearLayout>
     </ScrollView>
