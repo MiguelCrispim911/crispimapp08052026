@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/vistaprincipal"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivityMenuPrincipal">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Título -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingBottom="24dp"
+                android:text="Menú Principal"
+                android:textSize="48sp"
+                android:textStyle="bold" />
+
+            <!-- Botón Calculadora -->
+            <Button
+                android:id="@+id/bCalculadora"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:onClick="irCalculadora"
+                android:text="Calculadora"
+                android:textSize="34sp" />
+
+            <!-- Botón Agenda -->
+            <Button
+                android:id="@+id/bAgenda"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:onClick="irAgenda"
+                android:text="Agenda"
+                android:textSize="34sp" />
+
+            <!-- Botón Logout -->
+            <Button
+                android:id="@+id/bLogout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:onClick="logout"
+                android:text="Cerrar sesión"
+                android:textAllCaps="false"
+                android:textSize="34sp"
+                android:textColor="#800080"
+                android:background="@drawable/outline_purple_button" />
+
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

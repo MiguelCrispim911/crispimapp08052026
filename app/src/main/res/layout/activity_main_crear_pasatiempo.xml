@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivityCrearPasatiempo">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Seleccionar Pasatiempos"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="16dp"/>
+
+            <CheckBox android:id="@+id/cjuegos" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Juegos" />
+            <CheckBox android:id="@+id/cseries" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Series" />
+            <CheckBox android:id="@+id/credes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Redes" />
+            <CheckBox android:id="@+id/cdeporte" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Deporte" />
+            <CheckBox android:id="@+id/ccine" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Cine" />
+            <CheckBox android:id="@+id/cmusica" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Música" />
+            <CheckBox android:id="@+id/clectura" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Lectura" />
+            <CheckBox android:id="@+id/cdibujo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dibujo" />
+            <CheckBox android:id="@+id/cviajar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Viajar" />
+            <CheckBox android:id="@+id/cestudiar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Estudiar" />
+
+            <Button
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Guardar Pasatiempos"
+                android:onClick="guardarPasatiempo"
+                android:layout_marginTop="24dp"/>
+
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>
