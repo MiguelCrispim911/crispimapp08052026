@@ -1,11 +1,14 @@
 package com.example.calculadora;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import java.io.OutputStreamWriter;
 
 public class MainActivityCrearPasatiempo extends AppCompatActivity {
     CheckBox cjuegos, cseries, credes, cdeporte, ccine, cmusica, clectura, cdibujo, cviajar, cestudiar;
@@ -61,7 +64,25 @@ public class MainActivityCrearPasatiempo extends AppCompatActivity {
         p.setEstudiar(cestudiar.isChecked());
 
         Datos.agregarOActualizarPasatiempo(p);
+        guardarPasatiempoEnArchivo(p);
         Toast.makeText(this, "Pasatiempos guardados", Toast.LENGTH_SHORT).show();
         finish();
+    }
+
+    public void guardarPasatiempoEnArchivo(Pasatiempo p) {
+        String nombreArchivo = "pasatiempos.txt";
+        String datos = p.getId() + "|" + p.isJuegos() + "|" + p.isSeries() + "|" +
+                      p.isRedes() + "|" + p.isDeporte() + "|" + p.isCine() + "|" +
+                      p.isMusica() + "|" + p.isLeer() + "|" + p.isDibujar() + "|" +
+                      p.isViajar() + "|" + p.isEstudiar() + "\n";
+
+        try {
+            OutputStreamWriter osw = new OutputStreamWriter(openFileOutput(nombreArchivo, Context.MODE_APPEND));
+            osw.write(datos);
+            osw.flush();
+            osw.close();
+        } catch (Exception e) {
+            Toast.makeText(this, "Error al guardar", Toast.LENGTH_SHORT).show();
+        }
     }
 }

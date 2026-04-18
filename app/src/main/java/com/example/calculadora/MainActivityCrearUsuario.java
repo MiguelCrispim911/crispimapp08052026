@@ -1,5 +1,6 @@
 package com.example.calculadora;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -15,6 +16,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import java.io.OutputStreamWriter;
 
 public class MainActivityCrearUsuario extends AppCompatActivity {
 
@@ -112,6 +115,7 @@ public class MainActivityCrearUsuario extends AppCompatActivity {
         }
 
         Datos.agregarUsuario(u);
+        guardarUsuarioEnArchivo(u);
 
         Toast.makeText(this, "Usuario creado correctamente", Toast.LENGTH_SHORT).show();
 
@@ -137,5 +141,21 @@ public class MainActivityCrearUsuario extends AppCompatActivity {
         etContrasena.setText("");
         etConfirmarContrasena.setText("");
         rgSexo.clearCheck();
+    }
+
+    public void guardarUsuarioEnArchivo(Usuario u) {
+        String nombreArchivo = "usuarios.txt";
+        String datos = u.getId() + "|" + u.getNombre() + "|" + u.getApellido() + "|" +
+                      u.getCorreo() + "|" + u.getTelefono() + "|" + u.getDireccion() + "|" +
+                      u.isSexo() + "\n";
+
+        try {
+            OutputStreamWriter osw = new OutputStreamWriter(openFileOutput(nombreArchivo, Context.MODE_APPEND));
+            osw.write(datos);
+            osw.flush();
+            osw.close();
+        } catch (Exception e) {
+            Toast.makeText(this, "Error al guardar", Toast.LENGTH_SHORT).show();
+        }
     }
 }

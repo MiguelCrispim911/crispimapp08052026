@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Calculadora"
+rootProject.name = "CrispimApp"
 include(":app")
  
