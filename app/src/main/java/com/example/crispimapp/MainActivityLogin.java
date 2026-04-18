@@ -1,4 +1,4 @@
-package com.example.calculadora;
+package com.example.crispimapp;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -11,6 +11,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import java.util.ArrayList;
 
 public class MainActivityLogin extends AppCompatActivity {
 
@@ -26,6 +28,9 @@ public class MainActivityLogin extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        // Cargar datos desde archivos al iniciar la app
+        Datos.inicializarDatos(this);
 
         etLoginCedula = findViewById(R.id.etLoginCedula);
         etLoginContrasena = findViewById(R.id.etLoginContrasena);
@@ -44,7 +49,8 @@ public class MainActivityLogin extends AppCompatActivity {
             long cedula = Long.parseLong(cedulaStr);
             boolean loginExitoso = false;
 
-            for (Usuario u : Datos.usuarios) {
+            ArrayList<Usuario> usuarios = Datos.obtenerTodosUsuarios();
+            for (Usuario u : usuarios) {
                 if (u.getId() == cedula && u.getContrasena().equals(contrasena)) {
                     loginExitoso = true;
                     break;

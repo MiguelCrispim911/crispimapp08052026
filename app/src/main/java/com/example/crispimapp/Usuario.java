@@ -1,4 +1,4 @@
-package com.example.calculadora;
+package com.example.crispimapp;
 
 public class Usuario {
 

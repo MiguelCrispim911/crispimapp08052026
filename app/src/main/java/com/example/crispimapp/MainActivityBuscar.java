@@ -1,4 +1,4 @@
-package com.example.calculadora;
+package com.example.crispimapp;
 
 import android.os.Bundle;
 import android.view.View;
@@ -72,6 +72,9 @@ public class MainActivityBuscar extends AppCompatActivity {
         ccomida_colombiana2 = findViewById(R.id.ccomida_colombiana2);
         ccomida_peruana2 = findViewById(R.id.ccomida_peruana2);
         ccomida_china2 = findViewById(R.id.ccomida_china2);
+
+        // Inicializar Datos DESPUÉS de inicializar todos los componentes
+        Datos.inicializarDatos(this);
     }
 
     public void buscarContacto(View v) {
@@ -238,6 +241,7 @@ public class MainActivityBuscar extends AppCompatActivity {
 
         boolean sexo = rs21.isChecked();
 
+        // Guardar Contacto
         Contacto c = Datos.buscarContacto(id);
         if(c != null){
             c.setNombre(nombre);
@@ -246,9 +250,10 @@ public class MainActivityBuscar extends AppCompatActivity {
             c.setTelefono(telefono);
             c.setCorreo(correo);
             c.setSexo(sexo);
+            Datos.agregarOActualizarContacto(c); // Guardar en archivo
         }
 
-
+        // Guardar Pasatiempo
         Pasatiempo p = Datos.buscarPasatiempo(id);
         if(p != null){
             p.setMusica(cmusica2.isChecked());
@@ -261,8 +266,10 @@ public class MainActivityBuscar extends AppCompatActivity {
             p.setLeer(clectura2.isChecked());
             p.setViajar(cviajar2.isChecked());
             p.setEstudiar(cestudiar2.isChecked());
+            Datos.agregarOActualizarPasatiempo(p); // Guardar en archivo
         }
 
+        // Guardar Preferencias
         PreferenciasCul pr = Datos.buscarPreferencias(id);
         if(pr != null){
             pr.setComidaArabe(ccomida_arabe2.isChecked());
@@ -275,6 +282,7 @@ public class MainActivityBuscar extends AppCompatActivity {
             pr.setComidaPeruana(ccomida_peruana2.isChecked());
             pr.setComidaColombiana(ccomida_colombiana2.isChecked());
             pr.setComidaVenezolana(ccomidavenezolana2.isChecked());
+            Datos.agregarOActualizarPreferencia(pr); // Guardar en archivo
         }
 
         Toast.makeText(this, "Usuario actualizado", Toast.LENGTH_SHORT).show();

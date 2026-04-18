@@ -1,6 +1,5 @@
-package com.example.calculadora;
+package com.example.crispimapp;
 
-import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
@@ -16,8 +15,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-
-import java.io.OutputStreamWriter;
 
 public class MainActivityCrearContacto extends AppCompatActivity {
     EditText edtId, edtNombre, edtApellido, edtDireccion, edtTelefono, edtCorreo;
@@ -49,6 +46,9 @@ public class MainActivityCrearContacto extends AppCompatActivity {
         btnIrPasatiempos = findViewById(R.id.btnIrPasatiempos);
         btnIrPreferencias = findViewById(R.id.btnIrPreferencias);
         btnGuardarContacto = findViewById(R.id.btnGuardarContacto);
+
+        // Inicializar Datos DESPUÉS de inicializar todos los componentes
+        Datos.inicializarDatos(this);
     }
 
     public void guardar(View v) {
@@ -89,7 +89,6 @@ public class MainActivityCrearContacto extends AppCompatActivity {
 
         Datos.agregarOActualizarContacto(c);
 
-        guardarContactoEnArchivo(c);
 
         // BLOQUEAR campos y botón de guardar
         setCamposHabilitados(false);
@@ -150,21 +149,5 @@ public class MainActivityCrearContacto extends AppCompatActivity {
 
     public void volver(View v) {
         finish();
-    }
-
-    public void guardarContactoEnArchivo(Contacto c) {
-        String nombreArchivo = "contactos.txt";
-        String datos = c.getId() + "|" + c.getNombre() + "|" + c.getApellido() + "|" +
-                      c.getCorreo() + "|" + c.getTelefono() + "|" + c.getDireccion() + "|" +
-                      c.isSexo() + "\n";
-
-        try {
-            OutputStreamWriter osw = new OutputStreamWriter(openFileOutput(nombreArchivo, Context.MODE_APPEND));
-            osw.write(datos);
-            osw.flush();
-            osw.close();
-        } catch (Exception e) {
-            Toast.makeText(this, "Error al guardar", Toast.LENGTH_SHORT).show();
-        }
     }
 }

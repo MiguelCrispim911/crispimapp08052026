@@ -1,4 +1,4 @@
-package com.example.calculadora;
+package com.example.crispimapp;
 
 import android.os.Bundle;
 import android.view.View;
@@ -9,6 +9,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import java.util.ArrayList;
 
 public class MainActivityListarUsuarios extends AppCompatActivity {
 
@@ -31,7 +33,9 @@ public class MainActivityListarUsuarios extends AppCompatActivity {
 
     private void listarUsuarios() {
         StringBuilder sb = new StringBuilder();
-        for (Usuario u : Datos.usuarios) {
+        ArrayList<Usuario> usuarios = Datos.obtenerTodosUsuarios();
+
+        for (Usuario u : usuarios) {
             sb.append("Cédula: ").append(u.getId()).append("\n");
             sb.append("Nombre: ").append(u.getNombre()).append(" ").append(u.getApellido()).append("\n");
             sb.append("Correo: ").append(u.getCorreo()).append("\n");
@@ -41,7 +45,7 @@ public class MainActivityListarUsuarios extends AppCompatActivity {
             sb.append("-----------------------------\n");
         }
 
-        if (Datos.usuarios.isEmpty()) {
+        if (usuarios.isEmpty()) {
             tvUsuariosListados.setText("No hay usuarios registrados.");
         } else {
             tvUsuariosListados.setText(sb.toString());

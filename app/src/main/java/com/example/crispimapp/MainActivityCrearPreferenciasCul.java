@@ -1,14 +1,11 @@
-package com.example.calculadora;
+package com.example.crispimapp;
 
-import android.content.Context;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-
-import java.io.OutputStreamWriter;
 
 public class MainActivityCrearPreferenciasCul extends AppCompatActivity {
     CheckBox ccomida_espanola, ccomida_japonesa, ccomidavenezolana, ccomida_arabe, ccomida_rapida, ccomida_saludable, ccomida_italiana, ccomida_colombiana, ccomida_peruana, ccomida_china;
@@ -19,8 +16,13 @@ public class MainActivityCrearPreferenciasCul extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main_crear_preferencias_cul);
 
+        // Inicializar Datos si no está inicializado
+        Datos.inicializarDatos(this);
+
         String idStr = getIntent().getStringExtra("id_contacto");
-        idContacto = Long.parseLong(idStr);
+        if (idStr != null) {
+            idContacto = Long.parseLong(idStr);
+        }
 
         ccomida_espanola = findViewById(R.id.ccomida_espanola);
         ccomida_japonesa = findViewById(R.id.ccomida_japonesa);
@@ -64,25 +66,7 @@ public class MainActivityCrearPreferenciasCul extends AppCompatActivity {
         pr.setComidaChina(ccomida_china.isChecked());
 
         Datos.agregarOActualizarPreferencia(pr);
-        guardarPreferenciaEnArchivo(pr);
         Toast.makeText(this, "Preferencias guardadas", Toast.LENGTH_SHORT).show();
         finish();
-    }
-
-    public void guardarPreferenciaEnArchivo(PreferenciasCul pr) {
-        String nombreArchivo = "preferencias.txt";
-        String datos = pr.getId() + "|" + pr.isComidaEspanola() + "|" + pr.isComidaJaponesa() + "|" +
-                      pr.isComidaVenezolana() + "|" + pr.isComidaArabe() + "|" + pr.isComidaRapida() + "|" +
-                      pr.isComidaSaludable() + "|" + pr.isComidaItaliana() + "|" + pr.isComidaColombiana() + "|" +
-                      pr.isComidaPeruana() + "|" + pr.isComidaChina() + "\n";
-
-        try {
-            OutputStreamWriter osw = new OutputStreamWriter(openFileOutput(nombreArchivo, Context.MODE_APPEND));
-            osw.write(datos);
-            osw.flush();
-            osw.close();
-        } catch (Exception e) {
-            Toast.makeText(this, "Error al guardar", Toast.LENGTH_SHORT).show();
-        }
     }
 }
