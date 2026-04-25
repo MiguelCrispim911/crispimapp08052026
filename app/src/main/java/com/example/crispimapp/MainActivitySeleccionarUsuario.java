@@ -12,8 +12,6 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivitySeleccionarUsuario extends AppCompatActivity {
 
-
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -27,7 +25,8 @@ public class MainActivitySeleccionarUsuario extends AppCompatActivity {
     }
 
     public void irCrearUsuario(View v) {
-        Intent i = new Intent(this, MainActivityCrearUsuario.class);
+        // Ahora redirige al Menú de Admin
+        Intent i = new Intent(this, MainActivityMenuAdmin.class);
         startActivity(i);
     }
 

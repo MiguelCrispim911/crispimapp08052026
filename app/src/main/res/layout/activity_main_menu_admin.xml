@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_color"
+    tools:context=".MainActivityMenuAdmin">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                style="@style/AppTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="40dp"
+                android:text="Menú de Administración" />
+
+            <View
+                android:layout_width="100dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center"
+                android:layout_marginBottom="40dp"
+                android:background="@color/accent_color" />
+
+            <Button
+                style="@style/AppButton"
+                android:onClick="irCrearUsuario"
+                android:text="Crear Usuario" />
+
+            <Button
+                style="@style/AppButton"
+                android:onClick="irBuscarUsuario"
+                android:text="Buscar Usuario" />
+
+            <Button
+                style="@style/AppButton"
+                android:onClick="irListarUsuarios"
+                android:text="Listar Usuarios" />
+
+            <Button
+                style="@style/AppButton"
+                android:layout_marginTop="40dp"
+                android:backgroundTint="@color/text_secondary"
+                android:onClick="volver"
+                android:text="Volver" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

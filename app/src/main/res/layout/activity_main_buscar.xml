@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/vistaprincipal"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/background_color"
     tools:context=".MainActivityBuscar">
 
     <ScrollView
@@ -16,251 +16,207 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="24dp">
 
-            <Button
-                android:id="@+id/bvolver3"
+            <TextView
+                style="@style/AppTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Volver"
-                android:onClick="volver" />
+                android:text="Buscar y Editar Contacto" />
 
-            <EditText
-                android:id="@+id/edtBuscarId2"
+            <View
+                android:layout_width="150dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center"
+                android:layout_marginBottom="24dp"
+                android:background="@color/accent_color" />
+
+            <!-- BUSCADOR -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Ingrese ID"
-                android:inputType="number"
-                android:layout_marginTop="16dp"/>
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="32dp">
 
-            <Button
-                android:id="@+id/bBuscar"
+                <EditText
+                    android:id="@+id/edtBuscarId2"
+                    style="@style/AppInput"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginBottom="0dp"
+                    android:hint="ID a buscar"
+                    android:inputType="number" />
+
+                <Button
+                    android:id="@+id/bBuscar"
+                    style="@style/AppButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginStart="8dp"
+                    android:onClick="buscarContacto"
+                    android:text="Buscar" />
+            </LinearLayout>
+
+            <!-- DATOS PERSONALES -->
+            <TextView
+                style="@style/AppLabel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Buscar"
-                android:onClick="buscarContacto"
-                android:layout_marginTop="8dp"/>
-
+                android:text="Datos Personales"
+                android:textColor="@color/accent_color" />
 
             <EditText
                 android:id="@+id/edtId2"
+                style="@style/AppInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="ID"
-                android:enabled="false"/>
+                android:enabled="false" />
 
             <EditText
                 android:id="@+id/edtNombre2"
+                style="@style/AppInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Nombre"
-                android:enabled="false"/>
+                android:enabled="false" />
 
             <EditText
                 android:id="@+id/edtApellido2"
+                style="@style/AppInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Apellido"
-                android:enabled="false"/>
+                android:enabled="false" />
 
             <EditText
                 android:id="@+id/edtDireccion2"
+                style="@style/AppInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Dirección"
-                android:enabled="false"/>
+                android:enabled="false" />
 
             <EditText
                 android:id="@+id/edtTelefono2"
+                style="@style/AppInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Teléfono"
-                android:enabled="false"/>
+                android:enabled="false" />
 
             <EditText
                 android:id="@+id/edtCorreo2"
+                style="@style/AppInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Email"
-                android:enabled="false"/>
+                android:enabled="false" />
 
             <RadioGroup
                 android:id="@+id/radioSexo2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
                 android:orientation="horizontal">
 
                 <RadioButton
                     android:id="@+id/rs21"
+                    style="@style/AppCheckRadio"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Masculino"
-                    android:enabled="false"/>
+                    android:enabled="false" />
 
                 <RadioButton
                     android:id="@+id/rs22"
+                    style="@style/AppCheckRadio"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Femenino"
-                    android:enabled="false"/>
+                    android:enabled="false" />
             </RadioGroup>
 
+            <!-- PASATIEMPOS -->
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Pasatiempos:"
-                android:textStyle="bold"
-                android:paddingTop="16dp"/>
-
-            <CheckBox
-                android:id="@+id/cmusica2"
+                style="@style/AppLabel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Música"
-                android:enabled="false"/>
+                android:text="Pasatiempos"
+                android:textColor="@color/accent_color" />
 
-            <CheckBox
-                android:id="@+id/ccine2"
+            <GridLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Cine"
-                android:enabled="false"/>
+                android:columnCount="2"
+                android:layout_marginBottom="16dp">
+                <CheckBox android:id="@+id/cmusica2" style="@style/AppCheckRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Música" android:enabled="false" />
+                <CheckBox android:id="@+id/ccine2" style="@style/AppCheckRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Cine" android:enabled="false" />
+                <CheckBox android:id="@+id/cdeporte2" style="@style/AppCheckRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Deporte" android:enabled="false" />
+                <CheckBox android:id="@+id/credes2" style="@style/AppCheckRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Redes" android:enabled="false" />
+                <CheckBox android:id="@+id/cseries2" style="@style/AppCheckRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Series" android:enabled="false" />
+                <CheckBox android:id="@+id/cjuegos2" style="@style/AppCheckRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Juegos" android:enabled="false" />
+                <CheckBox android:id="@+id/clectura2" style="@style/AppCheckRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Lectura" android:enabled="false" />
+                <CheckBox android:id="@+id/cdibujo2" style="@style/AppCheckRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dibujo" android:enabled="false" />
+                <CheckBox android:id="@+id/cviajar2" style="@style/AppCheckRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Viajar" android:enabled="false" />
+                <CheckBox android:id="@+id/cestudiar2" style="@style/AppCheckRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Estudiar" android:enabled="false" />
+            </GridLayout>
 
-            <CheckBox
-                android:id="@+id/cdeporte2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Deporte"
-                android:enabled="false"/>
-
-            <CheckBox
-                android:id="@+id/credes2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Redes Sociales"
-                android:enabled="false"/>
-
-            <CheckBox
-                android:id="@+id/cseries2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Series"
-                android:enabled="false"/>
-
-            <CheckBox
-                android:id="@+id/cjuegos2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Video Juegos"
-                android:enabled="false"/>
-
-            <CheckBox
-                android:id="@+id/clectura2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Lectura" />
-
-            <CheckBox
-                android:id="@+id/cdibujo2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Dibujar" />
-
-            <CheckBox
-                android:id="@+id/cviajar2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Viajar" />
-
-            <CheckBox
-                android:id="@+id/cestudiar2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Estudiar" />
-
-
+            <!-- GASTRONOMÍA -->
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Gustos gastronómicos:"
-                android:textStyle="bold"
-                android:paddingTop="16dp"/>
-
-            <CheckBox
-                android:id="@+id/ccomida_espanola2"
+                style="@style/AppLabel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Comida española" />
+                android:text="Gastronomía"
+                android:textColor="@color/accent_color" />
 
-            <CheckBox
-                android:id="@+id/ccomida_japonesa2"
+            <GridLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Comida japonesa" />
+                android:columnCount="2"
+                android:layout_marginBottom="24dp">
+                <CheckBox android:id="@+id/ccomida_espanola2" style="@style/AppCheckRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Española" android:enabled="false" />
+                <CheckBox android:id="@+id/ccomida_japonesa2" style="@style/AppCheckRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Japonesa" android:enabled="false" />
+                <CheckBox android:id="@+id/ccomidavenezolana2" style="@style/AppCheckRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Venezolana" android:enabled="false" />
+                <CheckBox android:id="@+id/ccomida_arabe2" style="@style/AppCheckRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Árabe" android:enabled="false" />
+                <CheckBox android:id="@+id/ccomida_rapida2" style="@style/AppCheckRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Rápida" android:enabled="false" />
+                <CheckBox android:id="@+id/ccomida_saludable2" style="@style/AppCheckRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Saludable" android:enabled="false" />
+                <CheckBox android:id="@+id/ccomida_italiana2" style="@style/AppCheckRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Italiana" android:enabled="false" />
+                <CheckBox android:id="@+id/ccomida_colombiana2" style="@style/AppCheckRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Colombiana" android:enabled="false" />
+                <CheckBox android:id="@+id/ccomida_peruana2" style="@style/AppCheckRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Peruana" android:enabled="false" />
+                <CheckBox android:id="@+id/ccomida_china2" style="@style/AppCheckRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="China" android:enabled="false" />
+            </GridLayout>
 
-            <CheckBox
-                android:id="@+id/ccomidavenezolana2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Comida venezolana" />
-
-            <CheckBox
-                android:id="@+id/ccomida_arabe2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Chocolate" />
-
-            <CheckBox
-                android:id="@+id/ccomida_rapida2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Comida rápida" />
-
-            <CheckBox
-                android:id="@+id/ccomida_saludable2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Comida saludable" />
-
-            <CheckBox
-                android:id="@+id/ccomida_italiana2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Comida italiana" />
-
-            <CheckBox
-                android:id="@+id/ccomida_colombiana2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Comida colombiana" />
-
-            <CheckBox
-                android:id="@+id/ccomida_peruana2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Comida peruana" />
-
-            <CheckBox
-                android:id="@+id/ccomida_china2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Comida china" />
-
+            <!-- ACCIONES -->
             <Button
                 android:id="@+id/bEditar2"
+                style="@style/AppButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:backgroundTint="@color/accent_color"
                 android:onClick="editar"
-                android:text="Editar" />
+                android:text="Habilitar Edición" />
 
             <Button
                 android:id="@+id/bguardar2"
+                style="@style/AppButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:enabled="false"
                 android:onClick="guardar2"
-                android:text="Guardar" />
+                android:text="Guardar Cambios" />
+
+            <Button
+                style="@style/AppButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/accent_color"
+                android:onClick="volver"
+                android:text="Volver" />
+
         </LinearLayout>
     </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

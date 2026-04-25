@@ -2,4 +2,15 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Colores Modernos -->
+    <color name="primary_color">#2C3E50</color> <!-- Azul Medianoche -->
+    <color name="accent_color">#3498DB</color>  <!-- Azul Brillante -->
+    <color name="background_color">#F4F7F6</color> <!-- Gris muy claro -->
+    <color name="text_primary">#2C3E50</color>
+    <color name="text_secondary">#7F8C8D</color>
+    <color name="error_color">#E74C3C</color>
+
+    <!-- Colores para Estados de Botón -->
+    <color name="button_disabled">#BDC3C7</color> <!-- Gris para desactivado -->
 </resources>

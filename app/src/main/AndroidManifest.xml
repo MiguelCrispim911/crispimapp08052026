@@ -13,6 +13,18 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Calculadora">
         <activity
+            android:name=".MainActivityBuscarUsuario"
+            android:exported="false" />
+        <activity
+            android:name=".MainActivityMenuAdmin"
+            android:exported="false" />
+        <activity
+            android:name=".MainActivityListarContactos"
+            android:exported="false" />
+        <activity
+            android:name=".MainActivityMenuAgenda"
+            android:exported="false" />
+        <activity
             android:name=".MainActivityCrearPreferenciasCul"
             android:exported="false" />
         <activity

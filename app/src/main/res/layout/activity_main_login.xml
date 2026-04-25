@@ -5,6 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/background_color"
     tools:context=".MainActivityLogin">
 
     <ScrollView
@@ -15,53 +16,59 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="32dp"
-            android:gravity="center_horizontal">
+            android:padding="24dp">
 
             <TextView
+                style="@style/AppTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="40dp"
+                android:text="Login de Usuario" />
+
+            <View
+                android:layout_width="80dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center"
+                android:layout_marginBottom="40dp"
+                android:background="@color/accent_color" />
+
+            <TextView
+                style="@style/AppLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Login de Usuario"
-                android:textSize="28sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="32dp"/>
+                android:text="Cédula" />
 
             <EditText
                 android:id="@+id/etLoginCedula"
-                android:layout_width="match_parent"
+                style="@style/AppInput"
+                android:hint="Ingrese su cédula"
+                android:inputType="number" />
+
+            <TextView
+                style="@style/AppLabel"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:hint="Cédula"
-                android:inputType="number"
-                android:layout_marginBottom="16dp"/>
+                android:text="Contraseña" />
 
             <EditText
                 android:id="@+id/etLoginContrasena"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Contraseña"
-                android:inputType="textPassword"
-                android:layout_marginBottom="32dp"/>
+                style="@style/AppInput"
+                android:hint="Ingrese su contraseña"
+                android:inputType="textPassword" />
 
             <Button
                 android:id="@+id/btnLoginEntrar"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                style="@style/AppButton"
+                android:layout_marginTop="32dp"
                 android:onClick="ingresar"
-                android:text="Entrar"
-                android:textAllCaps="false"
-                android:background="@drawable/round_button"
-                android:textSize="20sp" />
+                android:text="Entrar" />
 
             <Button
                 android:id="@+id/btnLoginVolver"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Volver"
-                android:textAllCaps="false"
+                style="@style/AppButton"
                 android:onClick="volver"
-                android:background="@drawable/round_button"
-                style="@style/Widget.AppCompat.Button.Colored"/>
+                android:text="Volver"
+                android:backgroundTint="@color/text_secondary" />
 
         </LinearLayout>
     </ScrollView>

@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:onClick="guardarUsuario"
+    android:background="@color/background_color"
     tools:context=".MainActivityCrearUsuario">
 
     <ScrollView
@@ -16,121 +16,153 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="24dp">
 
             <TextView
-                android:id="@+id/textView"
+                style="@style/AppTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Crear Usuario"
-                android:textSize="24sp" />
+                android:text="Crear Nuevo Usuario" />
 
+            <View
+                android:layout_width="100dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center"
+                android:layout_marginBottom="24dp"
+                android:background="@color/accent_color" />
+
+            <!-- SECCIÓN: DATOS DE LOGIN -->
             <TextView
-                android:id="@+id/textView2"
+                style="@style/AppLabel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Datos Login"
-                android:textSize="20sp" />
+                android:layout_marginBottom="8dp"
+                android:text="Datos de Acceso"
+                android:textColor="@color/accent_color" />
 
             <EditText
                 android:id="@+id/etCedula"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Cédula"
+                style="@style/AppInput"
+                android:hint="Cédula (ID)"
                 android:inputType="number" />
 
-            <EditText
-                android:id="@+id/etContrasena"
+            <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Contraseña"
-                android:inputType="textPassword" />
+                app:passwordToggleEnabled="true"
+                android:layout_marginBottom="8dp"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense">
 
-            <EditText
-                android:id="@+id/etConfirmarContrasena"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Confirmar Contraseña"
-                android:inputType="textPassword" />
+                <EditText
+                    android:id="@+id/etContrasena"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Contraseña"
+                    android:inputType="textPassword"
+                    android:padding="12dp"
+                    android:textSize="18sp" />
+            </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
-                android:id="@+id/textView3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Otros Datos"
-                android:textSize="20sp" />
+                android:text="(mínimo 8 caracteres)"
+                android:textSize="14sp"
+                android:textColor="@color/text_secondary"
+                android:layout_marginBottom="8dp"
+                android:paddingStart="4dp" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:passwordToggleEnabled="true"
+                android:layout_marginBottom="16dp"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense">
+
+                <EditText
+                    android:id="@+id/etConfirmarContrasena"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Confirmar Contraseña"
+                    android:inputType="textPassword"
+                    android:padding="12dp"
+                    android:textSize="18sp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- SECCIÓN: OTROS DATOS -->
+            <TextView
+                style="@style/AppLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:text="Información Personal"
+                android:textColor="@color/accent_color" />
 
             <EditText
                 android:id="@+id/etNombre"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                style="@style/AppInput"
                 android:hint="Nombre" />
 
             <EditText
                 android:id="@+id/etApellido"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                style="@style/AppInput"
                 android:hint="Apellido" />
 
             <EditText
                 android:id="@+id/etCorreo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Correo" />
+                style="@style/AppInput"
+                android:hint="Correo Electrónico"
+                android:inputType="textEmailAddress" />
 
             <EditText
                 android:id="@+id/etTelefono"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Teléfono" />
+                style="@style/AppInput"
+                android:hint="Teléfono"
+                android:inputType="phone" />
 
             <EditText
                 android:id="@+id/etDireccion"
+                style="@style/AppInput"
+                android:hint="Dirección Residencial" />
+
+            <TextView
+                style="@style/AppLabel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Dirección" />
+                android:text="Sexo" />
 
-            <!-- SEXO -->
             <RadioGroup
                 android:id="@+id/rgSexo"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:orientation="horizontal">
 
                 <RadioButton
                     android:id="@+id/rs31"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    style="@style/AppCheckRadio"
                     android:text="Masculino" />
 
                 <RadioButton
                     android:id="@+id/rs32"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    style="@style/AppCheckRadio"
                     android:text="Femenino" />
             </RadioGroup>
 
             <Button
                 android:id="@+id/btnGuardar"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                style="@style/AppButton"
                 android:onClick="guardarUsuario"
                 android:text="Guardar Usuario" />
 
             <Button
-                android:id="@+id/bListarUsuarios"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:onClick="irAListaUsuarios"
-                android:text="Listar Usuarios" />
-
-            <Button
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                style="@style/AppButton"
+                android:backgroundTint="@color/text_secondary"
                 android:onClick="volver"
                 android:text="Volver" />
 
         </LinearLayout>
     </ScrollView>
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -5,6 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/background_color"
     tools:context=".MainActivitySeleccionarUsuario">
 
     <ScrollView
@@ -15,37 +16,34 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
-
+            android:padding="24dp">
 
             <TextView
-                android:layout_width="wrap_content"
+                style="@style/AppTitle"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingBottom="24dp"
-                android:text="Seleccione Tipo Usuario"
-                android:textSize="48sp"
-                android:textStyle="bold" />
+                android:layout_marginTop="40dp"
+                android:text="Seleccione Tipo de Usuario"
+                android:textSize="32sp" />
 
+            <View
+                android:layout_width="100dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center"
+                android:layout_marginBottom="40dp"
+                android:background="@color/accent_color" />
 
             <Button
                 android:id="@+id/bCrearUsuario"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                style="@style/AppButton"
                 android:onClick="irCrearUsuario"
-                android:text="Admin"
-                android:textSize="34sp" />
-
+                android:text="&quot;Login&quot; Admin" />
 
             <Button
                 android:id="@+id/bLogin"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                style="@style/AppButton"
                 android:onClick="irLogin"
-                android:text="Usuario"
-                android:textSize="34sp" />
-
+                android:text="Login Usuario" />
 
         </LinearLayout>
     </ScrollView>

@@ -2,9 +2,65 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/background_color"
     tools:context=".MainActivityCrearPasatiempos">
 
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                style="@style/AppTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Pasatiempos" />
+
+            <View
+                android:layout_width="80dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center"
+                android:layout_marginBottom="24dp"
+                android:background="@color/accent_color" />
+
+            <TextView
+                style="@style/AppLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:text="Marque sus intereses:" />
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="2"
+                android:alignmentMode="alignMargins">
+
+                <CheckBox android:id="@+id/cjuegos_p" style="@style/AppCheckRadio" android:text="Juegos" />
+                <CheckBox android:id="@+id/cseries_p" style="@style/AppCheckRadio" android:text="Series" />
+                <CheckBox android:id="@+id/credes_p" style="@style/AppCheckRadio" android:text="Redes" />
+                <CheckBox android:id="@+id/cdeporte_p" style="@style/AppCheckRadio" android:text="Deporte" />
+                <CheckBox android:id="@+id/ccine_p" style="@style/AppCheckRadio" android:text="Cine" />
+                <CheckBox android:id="@+id/cmusica_p" style="@style/AppCheckRadio" android:text="Música" />
+                <CheckBox android:id="@+id/clectura_p" style="@style/AppCheckRadio" android:text="Lectura" />
+                <CheckBox android:id="@+id/cdibujo_p" style="@style/AppCheckRadio" android:text="Dibujo" />
+                <CheckBox android:id="@+id/cviajar_p" style="@style/AppCheckRadio" android:text="Viajar" />
+                <CheckBox android:id="@+id/cestudiar_p" style="@style/AppCheckRadio" android:text="Estudiar" />
+
+            </GridLayout>
+
+            <Button
+                style="@style/AppButton"
+                android:layout_marginTop="32dp"
+                android:text="Guardar Pasatiempos" />
+
+        </LinearLayout>
+    </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

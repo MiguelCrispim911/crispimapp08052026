@@ -47,7 +47,7 @@ public class MainActivityCrearContacto extends AppCompatActivity {
         btnIrPreferencias = findViewById(R.id.btnIrPreferencias);
         btnGuardarContacto = findViewById(R.id.btnGuardarContacto);
 
-        // Inicializar Datos DESPUÉS de inicializar todos los componentes
+        // Inicializar Datos
         Datos.inicializarDatos(this);
     }
 
@@ -89,7 +89,6 @@ public class MainActivityCrearContacto extends AppCompatActivity {
 
         Datos.agregarOActualizarContacto(c);
 
-
         // BLOQUEAR campos y botón de guardar
         setCamposHabilitados(false);
         
@@ -112,21 +111,6 @@ public class MainActivityCrearContacto extends AppCompatActivity {
         btnGuardarContacto.setEnabled(habilitado);
     }
 
-    private void limpiarFormulario() {
-        edtId.setText("");
-        edtNombre.setText("");
-        edtApellido.setText("");
-        edtDireccion.setText("");
-        edtTelefono.setText("");
-        edtCorreo.setText("");
-        radioSexo.clearCheck();
-        
-        // Al limpiar, rehabilitamos los campos y bloqueamos los extras
-        setCamposHabilitados(true);
-        btnIrPasatiempos.setEnabled(false);
-        btnIrPreferencias.setEnabled(false);
-    }
-
     public void irPasatiempos(View v) {
         String idStr = edtId.getText().toString().trim();
         Intent intent = new Intent(this, MainActivityCrearPasatiempo.class);
@@ -139,12 +123,6 @@ public class MainActivityCrearContacto extends AppCompatActivity {
         Intent intent = new Intent(this, MainActivityCrearPreferenciasCul.class);
         intent.putExtra("id_contacto", idStr);
         startActivity(intent);
-    }
-
-    public void irBuscar(View v) {
-        // Al ir a buscar, limpiamos el formulario para que al volver esté vacío
-        limpiarFormulario();
-        startActivity(new Intent(this, MainActivityBuscar.class));
     }
 
     public void volver(View v) {

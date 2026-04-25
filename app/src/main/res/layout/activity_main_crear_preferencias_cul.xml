@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/background_color"
     tools:context=".MainActivityCrearPreferenciasCul">
 
     <ScrollView
@@ -14,33 +15,53 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="24dp">
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Seleccionar Pref. Culinarias"
-                android:textSize="24sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="16dp"/>
-
-            <CheckBox android:id="@+id/ccomida_espanola" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Comida Española" />
-            <CheckBox android:id="@+id/ccomida_japonesa" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Comida Japonesa" />
-            <CheckBox android:id="@+id/ccomidavenezolana" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Comida Venezolana" />
-            <CheckBox android:id="@+id/ccomida_arabe" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Comida Árabe" />
-            <CheckBox android:id="@+id/ccomida_rapida" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Comida Rápida" />
-            <CheckBox android:id="@+id/ccomida_saludable" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Comida Saludable" />
-            <CheckBox android:id="@+id/ccomida_italiana" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Comida Italiana" />
-            <CheckBox android:id="@+id/ccomida_colombiana" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Comida Colombiana" />
-            <CheckBox android:id="@+id/ccomida_peruana" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Comida Peruana" />
-            <CheckBox android:id="@+id/ccomida_china" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Comida China" />
-
-            <Button
+                style="@style/AppTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Guardar Preferencias"
+                android:text="Preferencias Culinarias" />
+
+            <View
+                android:layout_width="100dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center"
+                android:layout_marginBottom="24dp"
+                android:background="@color/accent_color" />
+
+            <TextView
+                style="@style/AppLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:text="Seleccione sus tipos de comida favoritos:" />
+
+            <!-- Usamos GridLayout para que se vea más ordenado en dos columnas -->
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="2"
+                android:alignmentMode="alignMargins">
+
+                <CheckBox android:id="@+id/ccomida_espanola" style="@style/AppCheckRadio" android:text="Española" />
+                <CheckBox android:id="@+id/ccomida_japonesa" style="@style/AppCheckRadio" android:text="Japonesa" />
+                <CheckBox android:id="@+id/ccomidavenezolana" style="@style/AppCheckRadio" android:text="Venezolana" />
+                <CheckBox android:id="@+id/ccomida_arabe" style="@style/AppCheckRadio" android:text="Árabe" />
+                <CheckBox android:id="@+id/ccomida_rapida" style="@style/AppCheckRadio" android:text="Rápida" />
+                <CheckBox android:id="@+id/ccomida_saludable" style="@style/AppCheckRadio" android:text="Saludable" />
+                <CheckBox android:id="@+id/ccomida_italiana" style="@style/AppCheckRadio" android:text="Italiana" />
+                <CheckBox android:id="@+id/ccomida_colombiana" style="@style/AppCheckRadio" android:text="Colombiana" />
+                <CheckBox android:id="@+id/ccomida_peruana" style="@style/AppCheckRadio" android:text="Peruana" />
+                <CheckBox android:id="@+id/ccomida_china" style="@style/AppCheckRadio" android:text="China" />
+
+            </GridLayout>
+
+            <Button
+                style="@style/AppButton"
+                android:layout_marginTop="32dp"
                 android:onClick="guardarPreferencia"
-                android:layout_marginTop="24dp"/>
+                android:text="Guardar Preferencias" />
 
         </LinearLayout>
     </ScrollView>

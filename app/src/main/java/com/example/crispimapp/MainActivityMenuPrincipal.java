@@ -31,7 +31,7 @@ public class MainActivityMenuPrincipal extends AppCompatActivity {
     }
 
     public void irAgenda(View v) {
-        Intent i = new Intent(this, MainActivityCrearContacto.class);
+        Intent i = new Intent(this, MainActivityMenuAgenda.class);
         startActivity(i);
     }
 
