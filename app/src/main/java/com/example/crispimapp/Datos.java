@@ -1,32 +1,23 @@
 package com.example.crispimapp;
 
+import android.content.ContentValues;
 import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
 import android.util.Base64;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.io.OutputStreamWriter;
 import java.util.ArrayList;
 
 public class Datos {
 
-    private static Context context;
-    // Caché en memoria para evitar leer el disco constantemente
-    private static ArrayList<Usuario> listaUsuarios = new ArrayList<>();
-    private static ArrayList<Contacto> listaContactos = new ArrayList<>();
-    private static ArrayList<Pasatiempo> listaPasatiempos = new ArrayList<>();
-    private static ArrayList<PreferenciasCul> listaPreferencias = new ArrayList<>();
-    private static boolean cargado = false;
+    private static AdminSQLite admin;
 
     public static void inicializarDatos(Context ctx) {
-        context = ctx.getApplicationContext();
-        if (!cargado) {
-            listaUsuarios = cargarUsuarios();
-            listaContactos = cargarContactos();
-            listaPasatiempos = cargarPasatiempos();
-            listaPreferencias = cargarPreferencias();
-            cargado = true;
+        if (admin == null) {
+            admin = new AdminSQLite(ctx, "administracion", null, 1);
         }
     }
+
+    // ========== MÉTODOS PARA LA CONTRASEÑA ==========
 
     private static String encriptar(String datos) {
         if (datos == null) return "";
@@ -43,197 +34,211 @@ public class Datos {
         }
     }
 
-    // ========== BÚSQUEDA EN CACHÉ ==========
+    // ========== BÚSQUEDA EN BASE DE DATOS ==========
 
     public static Usuario buscarUsuario(long id) {
-        for (Usuario u : listaUsuarios) if (u.getId() == id) return u;
-        return null;
+        SQLiteDatabase db = admin.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM usuarios WHERE id = ?", new String[]{String.valueOf(id)});
+        Usuario u = null;
+        if (cursor.moveToFirst()) {
+            u = new Usuario();
+            u.setId(cursor.getLong(0));
+            u.setNombre(cursor.getString(1));
+            u.setApellido(cursor.getString(2));
+            u.setCorreo(cursor.getString(3));
+            u.setTelefono(cursor.getString(4));
+            u.setDireccion(cursor.getString(5));
+            u.setSexo(cursor.getInt(6) == 1);
+            // Solo desencriptamos la contraseña
+            u.setContrasena(desencriptar(cursor.getString(7)));
+        }
+        cursor.close();
+        return u;
     }
 
     public static Contacto buscarContacto(long id) {
-        for (Contacto c : listaContactos) if (c.getId() == id) return c;
-        return null;
+        SQLiteDatabase db = admin.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM contactos WHERE id = ?", new String[]{String.valueOf(id)});
+        Contacto c = null;
+        if (cursor.moveToFirst()) {
+            c = new Contacto();
+            c.setId(cursor.getLong(0));
+            c.setNombre(cursor.getString(1));
+            c.setApellido(cursor.getString(2));
+            c.setCorreo(cursor.getString(3));
+            c.setTelefono(cursor.getString(4));
+            c.setDireccion(cursor.getString(5));
+            c.setSexo(cursor.getInt(6) == 1);
+        }
+        cursor.close();
+        return c;
     }
 
     public static Pasatiempo buscarPasatiempo(long id) {
-        for (Pasatiempo p : listaPasatiempos) if (p.getId() == id) return p;
-        return null;
+        SQLiteDatabase db = admin.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM pasatiempos WHERE id = ?", new String[]{String.valueOf(id)});
+        Pasatiempo p = null;
+        if (cursor.moveToFirst()) {
+            p = new Pasatiempo();
+            p.setId(cursor.getLong(0));
+            p.setJuegos(cursor.getInt(1) == 1);
+            p.setSeries(cursor.getInt(2) == 1);
+            p.setRedes(cursor.getInt(3) == 1);
+            p.setDeporte(cursor.getInt(4) == 1);
+            p.setCine(cursor.getInt(5) == 1);
+            p.setMusica(cursor.getInt(6) == 1);
+            p.setLeer(cursor.getInt(7) == 1);
+            p.setDibujar(cursor.getInt(8) == 1);
+            p.setViajar(cursor.getInt(9) == 1);
+            p.setEstudiar(cursor.getInt(10) == 1);
+        }
+        cursor.close();
+        return p;
     }
 
     public static PreferenciasCul buscarPreferencias(long id) {
-        for (PreferenciasCul pr : listaPreferencias) if (pr.getId() == id) return pr;
-        return null;
+        SQLiteDatabase db = admin.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM preferencias WHERE id = ?", new String[]{String.valueOf(id)});
+        PreferenciasCul pr = null;
+        if (cursor.moveToFirst()) {
+            pr = new PreferenciasCul();
+            pr.setId(cursor.getLong(0));
+            pr.setComidaEspanola(cursor.getInt(1) == 1);
+            pr.setComidaJaponesa(cursor.getInt(2) == 1);
+            pr.setComidaVenezolana(cursor.getInt(3) == 1);
+            pr.setComidaArabe(cursor.getInt(4) == 1);
+            pr.setComidaRapida(cursor.getInt(5) == 1);
+            pr.setComidaSaludable(cursor.getInt(6) == 1);
+            pr.setComidaItaliana(cursor.getInt(7) == 1);
+            pr.setComidaColombiana(cursor.getInt(8) == 1);
+            pr.setComidaPeruana(cursor.getInt(9) == 1);
+            pr.setComidaChina(cursor.getInt(10) == 1);
+        }
+        cursor.close();
+        return pr;
     }
 
     public static boolean existeContacto(long id) { return buscarContacto(id) != null; }
     public static boolean existeUsuario(long id) { return buscarUsuario(id) != null; }
 
-    // ========== AGREGAR / ACTUALIZAR (RAM + DISCO) ==========
+    // ========== AGREGAR / ACTUALIZAR ==========
 
     public static void agregarOActualizarContacto(Contacto c) {
-        boolean encontrado = false;
-        for (int i = 0; i < listaContactos.size(); i++) {
-            if (listaContactos.get(i).getId() == c.getId()) {
-                listaContactos.set(i, c);
-                encontrado = true;
-                break;
-            }
+        SQLiteDatabase db = admin.getWritableDatabase();
+        ContentValues registro = new ContentValues();
+        registro.put("id", c.getId());
+        registro.put("nombre", c.getNombre());
+        registro.put("apellido", c.getApellido());
+        registro.put("correo", c.getCorreo());
+        registro.put("telefono", c.getTelefono());
+        registro.put("direccion", c.getDireccion());
+        registro.put("sexo", c.isSexo() ? 1 : 0);
+
+        int cant = db.update("contactos", registro, "id = " + c.getId(), null);
+        if (cant == 0) {
+            db.insert("contactos", null, registro);
         }
-        if (!encontrado) listaContactos.add(c);
-        guardarContactosEnArchivo();
     }
 
     public static void agregarOActualizarPasatiempo(Pasatiempo p) {
-        boolean encontrado = false;
-        for (int i = 0; i < listaPasatiempos.size(); i++) {
-            if (listaPasatiempos.get(i).getId() == p.getId()) {
-                listaPasatiempos.set(i, p);
-                encontrado = true;
-                break;
-            }
+        SQLiteDatabase db = admin.getWritableDatabase();
+        ContentValues registro = new ContentValues();
+        registro.put("id", p.getId());
+        registro.put("juegos", p.isJuegos() ? 1 : 0);
+        registro.put("series", p.isSeries() ? 1 : 0);
+        registro.put("redes", p.isRedes() ? 1 : 0);
+        registro.put("deporte", p.isDeporte() ? 1 : 0);
+        registro.put("cine", p.isCine() ? 1 : 0);
+        registro.put("musica", p.isMusica() ? 1 : 0);
+        registro.put("leer", p.isLeer() ? 1 : 0);
+        registro.put("dibujar", p.isDibujar() ? 1 : 0);
+        registro.put("viajar", p.isViajar() ? 1 : 0);
+        registro.put("estudiar", p.isEstudiar() ? 1 : 0);
+
+        int cant = db.update("pasatiempos", registro, "id = " + p.getId(), null);
+        if (cant == 0) {
+            db.insert("pasatiempos", null, registro);
         }
-        if (!encontrado) listaPasatiempos.add(p);
-        guardarPasatiemposEnArchivo();
     }
 
     public static void agregarOActualizarPreferencia(PreferenciasCul pr) {
-        boolean encontrado = false;
-        for (int i = 0; i < listaPreferencias.size(); i++) {
-            if (listaPreferencias.get(i).getId() == pr.getId()) {
-                listaPreferencias.set(i, pr);
-                encontrado = true;
-                break;
-            }
+        SQLiteDatabase db = admin.getWritableDatabase();
+        ContentValues registro = new ContentValues();
+        registro.put("id", pr.getId());
+        registro.put("comidaEspanola", pr.isComidaEspanola() ? 1 : 0);
+        registro.put("comidaJaponesa", pr.isComidaJaponesa() ? 1 : 0);
+        registro.put("comidaVenezolana", pr.isComidaVenezolana() ? 1 : 0);
+        registro.put("comidaArabe", pr.isComidaArabe() ? 1 : 0);
+        registro.put("comidaRapida", pr.isComidaRapida() ? 1 : 0);
+        registro.put("comidaSaludable", pr.isComidaSaludable() ? 1 : 0);
+        registro.put("comidaItaliana", pr.isComidaItaliana() ? 1 : 0);
+        registro.put("comidaColombiana", pr.isComidaColombiana() ? 1 : 0);
+        registro.put("comidaPeruana", pr.isComidaPeruana() ? 1 : 0);
+        registro.put("comidaChina", pr.isComidaChina() ? 1 : 0);
+
+        int cant = db.update("preferencias", registro, "id = " + pr.getId(), null);
+        if (cant == 0) {
+            db.insert("preferencias", null, registro);
         }
-        if (!encontrado) listaPreferencias.add(pr);
-        guardarPreferenciasEnArchivo();
     }
 
     public static boolean agregarUsuario(Usuario u) {
         if (existeUsuario(u.getId())) return false;
-        listaUsuarios.add(u);
-        guardarUsuariosEnArchivo();
+        SQLiteDatabase db = admin.getWritableDatabase();
+        ContentValues registro = new ContentValues();
+        registro.put("id", u.getId());
+        registro.put("nombre", u.getNombre());
+        registro.put("apellido", u.getApellido());
+        registro.put("correo", u.getCorreo());
+        registro.put("telefono", u.getTelefono());
+        registro.put("direccion", u.getDireccion());
+        registro.put("sexo", u.isSexo() ? 1 : 0);
+        // Solo encriptamos la contraseña al guardar
+        registro.put("contrasena", encriptar(u.getContrasena()));
+        db.insert("usuarios", null, registro);
         return true;
     }
 
-    // ========== CARGA (DISCO -> RAM) ==========
-
-    private static ArrayList<Usuario> cargarUsuarios() {
+    public static ArrayList<Usuario> obtenerTodosUsuarios() {
         ArrayList<Usuario> lista = new ArrayList<>();
-        try (BufferedReader br = new BufferedReader(new InputStreamReader(context.openFileInput("usuarios.txt")))) {
-            String linea;
-            while ((linea = br.readLine()) != null) {
-                String[] d = desencriptar(linea).split("\\|");
-                if (d.length >= 8) {
-                    Usuario u = new Usuario();
-                    u.setId(Long.parseLong(d[0])); u.setNombre(d[1]); u.setApellido(d[2]);
-                    u.setCorreo(d[3]); u.setTelefono(d[4]); u.setDireccion(d[5]);
-                    u.setSexo(Boolean.parseBoolean(d[6])); u.setContrasena(d[7]);
-                    lista.add(u);
-                }
-            }
-        } catch (Exception e) {}
+        SQLiteDatabase db = admin.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM usuarios", null);
+        if (cursor.moveToFirst()) {
+            do {
+                Usuario u = new Usuario();
+                u.setId(cursor.getLong(0));
+                u.setNombre(cursor.getString(1));
+                u.setApellido(cursor.getString(2));
+                u.setCorreo(cursor.getString(3));
+                u.setTelefono(cursor.getString(4));
+                u.setDireccion(cursor.getString(5));
+                u.setSexo(cursor.getInt(6) == 1);
+                u.setContrasena(desencriptar(cursor.getString(7)));
+                lista.add(u);
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
         return lista;
     }
 
-    private static ArrayList<Contacto> cargarContactos() {
+    public static ArrayList<Contacto> obtenerTodosContactos() {
         ArrayList<Contacto> lista = new ArrayList<>();
-        try (BufferedReader br = new BufferedReader(new InputStreamReader(context.openFileInput("contactos.txt")))) {
-            String linea;
-            while ((linea = br.readLine()) != null) {
-                String[] d = desencriptar(linea).split("\\|");
-                if (d.length >= 7) {
-                    Contacto c = new Contacto();
-                    c.setId(Long.parseLong(d[0])); c.setNombre(d[1]); c.setApellido(d[2]);
-                    c.setCorreo(d[3]); c.setTelefono(d[4]); c.setDireccion(d[5]);
-                    c.setSexo(Boolean.parseBoolean(d[6]));
-                    lista.add(c);
-                }
-            }
-        } catch (Exception e) {}
+        SQLiteDatabase db = admin.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM contactos", null);
+        if (cursor.moveToFirst()) {
+            do {
+                Contacto c = new Contacto();
+                c.setId(cursor.getLong(0));
+                c.setNombre(cursor.getString(1));
+                c.setApellido(cursor.getString(2));
+                c.setCorreo(cursor.getString(3));
+                c.setTelefono(cursor.getString(4));
+                c.setDireccion(cursor.getString(5));
+                c.setSexo(cursor.getInt(6) == 1);
+                lista.add(c);
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
         return lista;
     }
-
-    private static ArrayList<Pasatiempo> cargarPasatiempos() {
-        ArrayList<Pasatiempo> lista = new ArrayList<>();
-        try (BufferedReader br = new BufferedReader(new InputStreamReader(context.openFileInput("pasatiempos.txt")))) {
-            String linea;
-            while ((linea = br.readLine()) != null) {
-                String[] d = desencriptar(linea).split("\\|");
-                if (d.length >= 11) {
-                    Pasatiempo p = new Pasatiempo();
-                    p.setId(Long.parseLong(d[0])); p.setJuegos(Boolean.parseBoolean(d[1]));
-                    p.setSeries(Boolean.parseBoolean(d[2])); p.setRedes(Boolean.parseBoolean(d[3]));
-                    p.setDeporte(Boolean.parseBoolean(d[4])); p.setCine(Boolean.parseBoolean(d[5]));
-                    p.setMusica(Boolean.parseBoolean(d[6])); p.setLeer(Boolean.parseBoolean(d[7]));
-                    p.setDibujar(Boolean.parseBoolean(d[8])); p.setViajar(Boolean.parseBoolean(d[9]));
-                    p.setEstudiar(Boolean.parseBoolean(d[10]));
-                    lista.add(p);
-                }
-            }
-        } catch (Exception e) {}
-        return lista;
-    }
-
-    private static ArrayList<PreferenciasCul> cargarPreferencias() {
-        ArrayList<PreferenciasCul> lista = new ArrayList<>();
-        try (BufferedReader br = new BufferedReader(new InputStreamReader(context.openFileInput("preferencias.txt")))) {
-            String linea;
-            while ((linea = br.readLine()) != null) {
-                String[] d = desencriptar(linea).split("\\|");
-                if (d.length >= 11) {
-                    PreferenciasCul pr = new PreferenciasCul();
-                    pr.setId(Long.parseLong(d[0])); pr.setComidaEspanola(Boolean.parseBoolean(d[1]));
-                    pr.setComidaJaponesa(Boolean.parseBoolean(d[2])); pr.setComidaVenezolana(Boolean.parseBoolean(d[3]));
-                    pr.setComidaArabe(Boolean.parseBoolean(d[4])); pr.setComidaRapida(Boolean.parseBoolean(d[5]));
-                    pr.setComidaSaludable(Boolean.parseBoolean(d[6])); pr.setComidaItaliana(Boolean.parseBoolean(d[7]));
-                    pr.setComidaColombiana(Boolean.parseBoolean(d[8])); pr.setComidaPeruana(Boolean.parseBoolean(d[9]));
-                    pr.setComidaChina(Boolean.parseBoolean(d[10]));
-                    lista.add(pr);
-                }
-            }
-        } catch (Exception e) {}
-        return lista;
-    }
-
-    // ========== GUARDADO (RAM -> DISCO) ==========
-
-    private static void guardarUsuariosEnArchivo() {
-        try (OutputStreamWriter osw = new OutputStreamWriter(context.openFileOutput("usuarios.txt", Context.MODE_PRIVATE))) {
-            for (Usuario u : listaUsuarios) {
-                String l = u.getId() + "|" + u.getNombre() + "|" + u.getApellido() + "|" + u.getCorreo() + "|" + u.getTelefono() + "|" + u.getDireccion() + "|" + u.isSexo() + "|" + u.getContrasena();
-                osw.write(encriptar(l) + "\n");
-            }
-        } catch (Exception e) {}
-    }
-
-    private static void guardarContactosEnArchivo() {
-        try (OutputStreamWriter osw = new OutputStreamWriter(context.openFileOutput("contactos.txt", Context.MODE_PRIVATE))) {
-            for (Contacto c : listaContactos) {
-                String l = c.getId() + "|" + c.getNombre() + "|" + c.getApellido() + "|" + c.getCorreo() + "|" + c.getTelefono() + "|" + c.getDireccion() + "|" + c.isSexo();
-                osw.write(encriptar(l) + "\n");
-            }
-        } catch (Exception e) {}
-    }
-
-    private static void guardarPasatiemposEnArchivo() {
-        try (OutputStreamWriter osw = new OutputStreamWriter(context.openFileOutput("pasatiempos.txt", Context.MODE_PRIVATE))) {
-            for (Pasatiempo p : listaPasatiempos) {
-                String l = p.getId() + "|" + p.isJuegos() + "|" + p.isSeries() + "|" + p.isRedes() + "|" + p.isDeporte() + "|" + p.isCine() + "|" + p.isMusica() + "|" + p.isLeer() + "|" + p.isDibujar() + "|" + p.isViajar() + "|" + p.isEstudiar();
-                osw.write(encriptar(l) + "\n");
-            }
-        } catch (Exception e) {}
-    }
-
-    private static void guardarPreferenciasEnArchivo() {
-        try (OutputStreamWriter osw = new OutputStreamWriter(context.openFileOutput("preferencias.txt", Context.MODE_PRIVATE))) {
-            for (PreferenciasCul pr : listaPreferencias) {
-                String l = pr.getId() + "|" + pr.isComidaEspanola() + "|" + pr.isComidaJaponesa() + "|" + pr.isComidaVenezolana() + "|" + pr.isComidaArabe() + "|" + pr.isComidaRapida() + "|" + pr.isComidaSaludable() + "|" + pr.isComidaItaliana() + "|" + pr.isComidaColombiana() + "|" + pr.isComidaPeruana() + "|" + pr.isComidaChina();
-                osw.write(encriptar(l) + "\n");
-            }
-        } catch (Exception e) {}
-    }
-
-    public static ArrayList<Usuario> obtenerTodosUsuarios() { return listaUsuarios; }
-    public static ArrayList<Contacto> obtenerTodosContactos() { return listaContactos; }
 }
